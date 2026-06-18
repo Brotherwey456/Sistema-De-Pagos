@@ -1,0 +1,9 @@
+/* Material Icons replacements for emojis */
+/* Icons are loaded from Google Fonts CDN via header.php */
+
+/* Navbar brand icon */
+.navbar .navbar-brand::before {
+  font-family: 'Material Icons' !important;
+  content: 'payments' !important;
+  font-size: 1.6rem !important;
+}

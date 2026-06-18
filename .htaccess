@@ -1,0 +1,17 @@
+#Impedir que se pueda ver el listado de contenidos de un directorio
+Options All -Indexes
+
+#URLS AMIGABLES
+RewriteEngine on
+
+# Block direct access to PHP controllers
+RewriteRule ^app/controllers/.*\.php$ index.php?action=denied [L,R=403]
+
+# API routes: api/module → index.php?api=module
+RewriteRule ^api/(\w+)$ index.php?api=$1 [L,QSA]
+
+# Root: show marcacion page (no redirect)
+RewriteRule ^$ index.php?action=marcacion [L,QSA]
+
+# View routes: action → index.php?action=action
+RewriteRule ^(\w+)$ index.php?action=$1 [L,QSA]
